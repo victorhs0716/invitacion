@@ -5,15 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Baby Shower - Dafne Aylin</title>
 
+    <meta property="og:title" content="¡Estás invitado al Baby Shower de Dafne Aylin!">
+    <meta property="og:description" content="Sábado 28 de marzo | 14:30 hrs. Toca para ver los detalles y confirmar.">
+    <meta property="og:image" content="https://victorhs0716.github.io/invitacion/static/img/preview_whatsapp.jpg">
+    <meta property="og:url" content="https://victorhs0716.github.io/invitacion/invitacion_dafne.html">
+    <meta property="og:type" content="website">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
-        :root { --baby-pink: #fdf2f8; --deep-pink: #f472b6; }
+        :root { --baby-pink: #fdf2f8; --deep-pink: #f472b6; --soft-purple: #9333ea; }
         body { font-family: 'Montserrat', sans-serif; background-color: #f3f4f6; margin: 0; overflow-x: hidden; }
         .font-script { font-family: 'Dancing Script', cursive; }
 
@@ -55,16 +60,16 @@
 
             <div class="space-y-4 mb-2 text-gray-600 text-sm">
                 <p class="font-semibold text-base text-gray-800">Sábado 28 de marzo 2026</p>
-                <p class="text-base font-medium text-pink-400">14:00 hrs</p>
+                <p class="text-base font-medium text-pink-400">14:30 hrs</p>
 
                 <div class="py-2">
-                    <a href="https://maps.app.goo.gl/8YKFvkDx0YURkT2H0" target="_blank" class="text-pink-500 underline font-semibold hover:text-pink-600 transition-colors">
+                    <a href="https://maps.google.com/?q=SALON+JARDIN+LOS+BAMBUS" target="_blank" class="text-pink-500 underline font-semibold hover:text-pink-600">
                         📍 SALON JARDIN LOS BAMBUS
                     </a>
                 </div>
 
                 <div class="py-2">
-                    <a href="#" target="_blank" class="text-pink-500 underline font-semibold hover:text-pink-600 transition-colors">
+                    <a href="#" target="_blank" class="text-pink-500 underline font-semibold hover:text-pink-600">
                         🎁 Mesa de regalos
                     </a>
                 </div>
@@ -72,7 +77,7 @@
                 <hr class="w-24 mx-auto border-pink-100 my-8">
 
                 <div class="flex flex-col space-y-3 mb-12">
-                    <p class="text-xl font-bold text-gray-800">¡Te esperamos!</p>
+                    <p class="text-xl font-bold text-gray-800 tracking-tight">¡Te esperamos!</p>
                     <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Con Amor</p>
                     <p class="text-3xl font-script text-pink-500 pt-1 animate__animated animate__fadeInUp animate__delay-2s">
                         Luz Viridiana y Julio César
@@ -90,17 +95,19 @@
     <div id="modal-rsvp" class="modal-overlay" onclick="closeModal(event)">
         <div class="modal-content animate__animated animate__zoomIn" onclick="event.stopPropagation()">
             <h3 class="font-script text-4xl text-pink-500 mb-2 text-center">¿Nos acompañas?</h3>
-            <p class="text-gray-400 text-xs mb-8 text-center leading-relaxed">Por favor, confirma tu asistencia y la de tus invitados.</p>
+            <p class="text-gray-400 text-xs mb-8 text-center leading-relaxed">
+                Por favor, ingresa el nombre de quien confirma y el total de personas que asistirán.
+            </p>
 
             <form id="rsvp-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
-                <div class="space-y-1">
-                    <label class="text-[10px] uppercase tracking-widest text-gray-400 font-bold ml-2">Nombre</label>
-                    <input type="text" id="nombre-invitado" placeholder="Tu nombre y apellido" required
-                           class="w-full px-6 py-4 rounded-2xl border border-pink-50 focus:ring-4 focus:ring-pink-100 outline-none text-center text-gray-700 transition-all">
+                <div class="space-y-1 text-left">
+                    <label class="text-[10px] uppercase tracking-widest text-gray-400 font-bold ml-2">Tu Nombre</label>
+                    <input type="text" id="nombre-invitado" placeholder="Escribe tu nombre" required
+                           class="w-full px-6 py-4 rounded-2xl border border-pink-50 focus:ring-4 focus:ring-pink-100 outline-none text-gray-700 transition-all">
                 </div>
 
-                <div class="space-y-1">
-                    <label class="text-[10px] uppercase tracking-widest text-gray-400 font-bold ml-2">Total de personas (Contándote a ti)</label>
+                <div class="space-y-1 text-left">
+                    <label class="text-[10px] uppercase tracking-widest text-gray-400 font-bold ml-2">¿Cuántas personas asistirán en total? (Incluyéndote)</label>
                     <input type="number" id="cantidad-invitados" min="1" max="10" value="1" required
                            class="w-full px-6 py-4 rounded-2xl border border-pink-50 focus:ring-4 focus:ring-pink-100 outline-none text-center text-gray-700 transition-all">
                 </div>
@@ -134,37 +141,37 @@
         }
 
         async function handleFormSubmit(event) {
-    event.preventDefault();
-    const btn = document.getElementById('btn-submit');
-    const nombre = document.getElementById('nombre-invitado').value;
-    const cantidadTotal = parseInt(document.getElementById('cantidad-invitados').value);
+            event.preventDefault();
+            const btn = document.getElementById('btn-submit');
+            const nombre = document.getElementById('nombre-invitado').value;
+            const cantidadTotal = parseInt(document.getElementById('cantidad-invitados').value);
 
-    btn.innerText = "PROCESANDO...";
-    btn.disabled = true;
+            btn.innerText = "PROCESANDO...";
+            btn.disabled = true;
 
-    try {
-        await guardarAsistencia(nombre, cantidadTotal);
+            try {
+                // Función en invitaciones.js para Supabase
+                await guardarAsistencia(nombre, cantidadTotal);
 
-        lanzarConfeti();
-        toggleModal();
+                lanzarConfeti();
+                toggleModal();
 
-        // Calculamos acompañantes restando a la persona que firma
-        const acompañantes = cantidadTotal - 1;
+                // Lógica de mensaje personalizado
+                const acompañantes = cantidadTotal - 1;
+                if (cantidadTotal > 1) {
+                    alert(`¡Muchas gracias ${nombre}! Te esperamos a ti y a tus ${acompañantes} ${acompañantes === 1 ? 'acompañante' : 'acompañantes'}.`);
+                } else {
+                    alert(`¡Muchas gracias ${nombre}! Te esperamos.`);
+                }
 
-        if (cantidadTotal > 1) {
-            alert(`¡Muchas gracias ${nombre}! Te esperamos a ti y a tus ${acompañantes} ${acompañantes === 1 ? 'acompañante' : 'acompañantes'}.`);
-        } else {
-            alert(`¡Muchas gracias ${nombre}! Te esperamos.`);
+                document.getElementById('rsvp-form').reset();
+            } catch (error) {
+                alert("Hubo un error al guardar tu asistencia. Por favor, intenta de nuevo.");
+            } finally {
+                btn.innerText = "ENVIAR CONFIRMACIÓN";
+                btn.disabled = false;
+            }
         }
-
-        document.getElementById('rsvp-form').reset();
-    } catch (error) {
-        alert("Hubo un error al guardar. Verifica la consola.");
-    } finally {
-        btn.innerText = "ENVIAR CONFIRMACIÓN";
-        btn.disabled = false;
-    }
-}
 
         function lanzarConfeti() {
             confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 }, colors: ['#f472b6','#fbcfe8','#ffffff'] });
